@@ -82,14 +82,15 @@ function App() {
               <div key={section.id}>
                 <div className="nav-section-label">{t(section.labelKey)}</div>
                 {sectionItems.map(item => (
-                  <div
+                  <button
+                    type="button"
                     key={item.id}
                     className={`nav-item ${activePage === item.id ? 'active' : ''}`}
                     onClick={() => setActivePage(item.id)}
                   >
                     {item.icon}
                     <span>{t(item.labelKey)}</span>
-                  </div>
+                  </button>
                 ))}
               </div>
             );
