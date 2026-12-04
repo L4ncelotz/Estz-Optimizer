@@ -10,6 +10,7 @@ export default function AdvancedTweaks() {
   const [catalog, setCatalog] = useState<OptimizationItem[]>([]);
   const [activeTab, setActiveTab] = useState('all');
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
@@ -19,10 +20,16 @@ export default function AdvancedTweaks() {
 
   async function loadCatalog() {
     try {
+      setErrorMsg(null);
       const items = await api.getOptimizationCatalog();
       setCatalog(items);
     } catch (err) {
       console.error('Failed to load catalog:', err);
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : 'ไม่สามารถเชื่อมต่อ Tauri Rust Backend ได้ (กรุณาเปิดผ่านหน้าต่างโปรแกรม estz.exe ไม่ใช่เบราว์เซอร์)'
+      );
     } finally {
       setLoading(false);
     }
@@ -100,6 +107,18 @@ export default function AdvancedTweaks() {
           </button>
         ))}
       </div>
+
+      {/* Error Banner if Rust backend unavailable */}
+      {errorMsg && (
+        <div className="card" style={{ borderColor: 'var(--danger)', marginBottom: 16, color: 'var(--text-primary)' }}>
+          <div style={{ fontWeight: 600, color: 'var(--danger)', marginBottom: 4 }}>
+            ไม่สามารถโหลดรายการ Tweaks จาก Rust Backend ได้
+          </div>
+          <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
+            {errorMsg}
+          </div>
+        </div>
+      )}
 
       {/* Toggle Cards */}
       <div className="flex-col gap-3" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
