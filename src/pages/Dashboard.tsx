@@ -21,20 +21,9 @@ interface TelemetryPoint {
   ram: number;
 }
 
-const INITIAL_TELEMETRY: TelemetryPoint[] = [
-  { time: '00:00', cpu: 18, ram: 42 },
-  { time: '00:03', cpu: 24, ram: 43 },
-  { time: '00:06', cpu: 21, ram: 43 },
-  { time: '00:09', cpu: 29, ram: 44 },
-  { time: '00:12', cpu: 22, ram: 44 },
-  { time: '00:15', cpu: 19, ram: 43 },
-  { time: '00:18', cpu: 26, ram: 45 },
-  { time: '00:21', cpu: 23, ram: 44 },
-];
-
 export default function Dashboard() {
   const { t } = useTranslation();
-  const [history, setHistory] = useState<TelemetryPoint[]>(INITIAL_TELEMETRY);
+  const [history, setHistory] = useState<TelemetryPoint[]>([]);
 
   const { data: overview, isLoading: loadingOverview } = useQuery({
     queryKey: ['systemOverview'],
